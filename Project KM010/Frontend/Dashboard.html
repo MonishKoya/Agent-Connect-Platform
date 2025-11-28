@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Connect Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <header class="bg-blue-600 text-white p-4 text-center text-xl font-bold">
+        Agent Connect Platform
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-1/4 bg-gray-800 text-white h-screen p-4">
+            <h2 class="text-lg font-semibold mb-4">Dashboard</h2>
+            <ul>
+                <li class="p-2 hover:bg-gray-700 rounded cursor-pointer">Home</li>
+                <li class="p-2 hover:bg-gray-700 rounded cursor-pointer">Applications</li>
+                <li class="p-2 hover:bg-gray-700 rounded cursor-pointer">Hiring</li>
+                <li class="p-2 hover:bg-gray-700 rounded cursor-pointer">Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="w-3/4 p-6">
+            <section class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-2xl font-semibold mb-4">Apply as an Agent</h2>
+                <form id="agentForm" class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-2 border rounded">
+                    <input type="email" placeholder="Email" class="w-full p-2 border rounded">
+                    <input type="tel" placeholder="Phone Number" class="w-full p-2 border rounded">
+                    <textarea placeholder="Why should we hire you?" class="w-full p-2 border rounded"></textarea>
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Submit</button>
+                </form>
+                <p id="successMessage" class="hidden text-green-600 mt-2">Application submitted successfully!</p>
+            </section>
+
+            <!-- Applications Table -->
+            <section class="bg-white p-6 rounded-lg shadow-md mt-6">
+                <h2 class="text-2xl font-semibold mb-4">Agent Applications</h2>
+                <table class="w-full border-collapse border border-gray-300">
+                    <thead>
+                        <tr class="bg-gray-200">
+                            <th class="border p-2">Name</th>
+                            <th class="border p-2">Email</th>
+                            <th class="border p-2">Phone</th>
+                            <th class="border p-2">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsTable">
+                        <tr class="border">
+                            <td class="border p-2">John Doe</td>
+                            <td class="border p-2">john@example.com</td>
+                            <td class="border p-2">123-456-7890</td>
+                            <td class="border p-2 text-yellow-500">Pending</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById("agentForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const name = this.elements[0].value;
+            const email = this.elements[1].value;
+            const phone = this.elements[2].value;
+            
+            const table = document.getElementById("applicationsTable");
+            const newRow = table.insertRow();
+            newRow.innerHTML = `<td class='border p-2'>${name}</td><td class='border p-2'>${email}</td><td class='border p-2'>${phone}</td><td class='border p-2 text-yellow-500'>Pending</td>`;
+            
+            document.getElementById("successMessage").classList.remove("hidden");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
